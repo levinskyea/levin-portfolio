@@ -10,21 +10,28 @@ const montserrat = Montserrat({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
-    default: "Levin Skye Aligway | Data Engineer",
+    default: "Levin Skye Aligway",
     template: "%s | Levin Skye Aligway",
   },
   description:
-    "Portfolio of Levin Skye Aligway — IT Support Engineer transitioning into Data Engineering. Specializing in SQL, PostgreSQL, Oracle, OpenSearch, Grafana, and data pipeline automation.",
-  keywords: [
-    "Data Engineer portfolio",
-    "SQL developer",
-    "IT Support to Data Engineer",
+    "Portfolio of Levin Skye Aligway — IT Support Engineer, Software Engineer, and Software QA Specialist. Specializing in SQL, PostgreSQL, Oracle, OpenSearch, Grafana, automation, troubleshooting, and data-driven solutions.",
+  keywords: [ 
+    "Levin Skye Aligway",
+    "IT Support Engineer",
+    "Software Engineer",
+    "Software QA Specialist",
+    "SQL",
     "PostgreSQL",
     "Oracle",
     "OpenSearch",
     "Grafana",
-    "data pipeline",
-    "Levin Aligway",
+    "automation",
+    "software testing",
+    "application support",
+    "system monitoring",
+    "database management",
+    "technical support",
+
   ],
   authors: [{ name: "Levin Skye Aligway" }],
   creator: "Levin Skye Aligway",
@@ -32,16 +39,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://www.levinskye.com",
-    title: "Levin Skye Aligway | Data Engineer Portfolio",
+    title: "Levin Skye Aligway",
     description:
-      "IT Support Engineer transitioning into Data Engineering — SQL, monitoring, and automation.",
+      "IT Support Engineer, Software Engineer, and Software QA Specialist with expertise in SQL, databases, monitoring, automation, and problem-solving.",
     siteName: "Levin Skye Aligway Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Levin Skye Aligway | Data Engineer Portfolio",
+    title: "Levin Skye Aligway",
     description:
-      "IT Support Engineer transitioning into Data Engineering — SQL, monitoring, and automation.",
+      "IT Support Engineer, Software Engineer, and Software QA Specialist specializing in SQL, PostgreSQL, Oracle, OpenSearch, Grafana, and automation.",
   },
   icons: {
     icon: [

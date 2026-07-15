@@ -1,4 +1,4 @@
-# Levin Skye Aligway — Data Engineer Portfolio
+# Levin Skye Aligway Portfolio
 
 A modern, production-ready personal portfolio built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn/ui**, **Recharts**, and **Framer Motion**.
 
