@@ -2,17 +2,17 @@ export const projects = [
   {
     slug: "salmon",
     title: "SALMON",
-    subtitle: "SALOG Monitoring & Incident Management Tool",
+    subtitle: "Incident Dashboard & Monitoring Tool",
     description:
-      "Internal tool supporting incident management and system monitoring, enabling efficient tracking and handling of data-related issues in SALOG using OpenSearch and Grafana.",
+      "Internal tool supporting incident management and system monitoring, enabling efficient tracking and handling of data-related issues using OpenSearch and Grafana.",
     longDescription:
-      "SALMON (SALOG Monitoring & Incident Management Tool) was developed to support incident management and system monitoring for SALOG. It leverages OpenSearch and Grafana to analyze logs and visualize system and data metrics, improving visibility into system behavior and anomalies. The tool enables fast identification and investigation of data inconsistencies and system irregularities, accelerating incident resolution and improving overall data reliability.",
+      "SALMON (Incident Dashboard & Monitoring Tool) was developed to support incident management and system monitoring. It leverages OpenSearch and Grafana to analyze logs and visualize system and data metrics, improving visibility into system behavior and anomalies. The tool enables fast identification and investigation of data inconsistencies and system irregularities, accelerating incident resolution and improving overall data reliability.",
     problem:
-      "Data-related incidents and system irregularities in SALOG were difficult to track, with limited visibility into logs and metrics, leading to slow resolution times and recurring data inconsistencies.",
+      "Data-related incidents and system irregularities were difficult to track, with limited visibility into logs and metrics, leading to slow resolution times and recurring data inconsistencies.",
     solution:
       "Developed an internal monitoring tool using OpenSearch for log analysis and Grafana for metric visualization, enabling proactive detection of anomalies and faster incident resolution.",
     dataFlow: [
-      "SALOG system → Log ingestion into OpenSearch",
+      "Internal system → Log ingestion into OpenSearch",
       "OpenSearch → Log analysis & anomaly detection",
       "Grafana → System & data metric dashboards",
       "Incident identified → Investigation & resolution",

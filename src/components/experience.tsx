@@ -7,7 +7,7 @@ const experiences = [
     company: "Kuehne + Nagel Global Services Inc.",
     period: "September 2023 – Present",
     highlights: [
-      "Investigated and resolved data-related incidents using PostgreSQL and Oracle SQL, ensuring data accuracy and integrity across systems (e.g., SALOG, BPA).",
+      "Investigated and resolved data-related incidents using PostgreSQL and Oracle SQL, ensuring data accuracy and integrity across systems.",
       "Generated custom reports and data extracts based on user requirements, supporting operational and business decision-making.",
       "Performed root cause analysis on data discrepancies and pipeline issues, collaborating with cross-functional teams to improve data reliability and system performance.",
     ],

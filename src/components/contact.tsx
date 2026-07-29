@@ -80,11 +80,11 @@ export function Contact() {
             <h3 className="mb-4 text-lg font-semibold">Connect with me</h3>
             <div className="space-y-3">
               <a
-                href="mailto:levinskyebenatiro@gmail.com"
+                href="mailto:helloskye@gmail.com"
                 className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 <Mail className="h-4 w-4 text-primary" />
-                levinskyebenatiro@gmail.com
+                helloskye@gmail.com
               </a>
               <a
                 href="https://github.com/levinskyea"
@@ -116,9 +116,6 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
-            💡 Currently open to <span className="text-foreground font-medium">Data Engineer</span> roles — remote or hybrid.
-          </div>
         </FadeIn>
       </div>
     </section>
