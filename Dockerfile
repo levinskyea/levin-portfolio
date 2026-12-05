@@ -24,6 +24,8 @@ RUN npm run build
 
 # ---- Optional verification stage (not part of the default image) ----
 FROM builder AS test
+# git is needed by the temp-repo tests in tests/unit/git.
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 RUN npm run lint && npm test && npm run test:routes
 
 # ---- Runtime: only the traced server, static assets, and public files ----
