@@ -90,11 +90,15 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
         >
-          <Typewriter
-            text="Levin Skye Aligway"
-            speed={80}
-            className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent"
-          />
+          {/* Real heading text for crawlers and screen readers; the animation is decorative. */}
+          <span className="sr-only">Levin Skye Aligway</span>
+          <span aria-hidden="true">
+            <Typewriter
+              text="Levin Skye Aligway"
+              speed={80}
+              className="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent"
+            />
+          </span>
         </motion.h1>
 
         <motion.p
@@ -103,7 +107,7 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mb-4 text-xl font-medium text-muted-foreground"
         >
-          I build data-drive systems and scalable applications.
+          I build data-driven systems and scalable applications.
         </motion.p>
 
         <motion.p
@@ -136,7 +140,7 @@ export function Hero() {
         >
           <Button size="lg" variant="outline" asChild>
             <a
-              href="/Levin Skye_Aligway_Resume.pdf"
+              href="/Levin%20Skye_Aligway_Resume.pdf"
               download
               aria-label="Download resume PDF"
             >
