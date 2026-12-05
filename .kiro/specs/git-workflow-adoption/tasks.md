@@ -249,31 +249,31 @@ Every push, PR creation, PR merge, and issue creation needs the owner's confirma
     - Commit `scripts/release.mts`, `scripts/git/release-plan.mts`, `package.json`, and the tests as `chore: add release script`.
     - _Requirements: 9.2_
 
-- [-] 10. Checkpoint: full verification of the tooling branch
+- [x] 10. Checkpoint: full verification of the tooling branch
   - Run `npm run lint`, `npm run build`, `npm test`, and `npm run typecheck:scripts`. All must pass, and property tests must run with at least 100 iterations.
   - Run `docker build --target test .` to confirm `prepare: husky` doesn't break installs without `.git`.
   - Run `npm run check:pr -- --base-ref develop --head HEAD --branch chore/git-workflow` locally.
   - Ask the owner if anything looks off.
   - _Requirements: 7.2, 10.8_
 
-- [ ] 11. Integrate the tooling branch
-  - [~] 11.1 Push the branch and open a PR
+- [x] 11. Integrate the tooling branch
+  - [x] 11.1 Push the branch and open a PR
     - After owner confirmation, run `git push -u origin chore/git-workflow`. This runs the pre-push hook for real.
     - Open a PR to `develop` with `gh pr create`. The description summarizes the changes, testing, and the out-of-scope branch protection.
     - Confirm the `workflow` and `build` CI jobs pass.
     - _Requirements: 6.1, 6.2, 8.1, 8.5_
-  - [~] 11.2 Merge and validate the whole new history
+  - [x] 11.2 Merge and validate the whole new history
     - After owner confirmation, merge with `gh pr merge --rebase`, then update the local `develop` with `git pull --ff-only`.
     - Confirm the push-triggered build job ran on `develop`.
     - Run `npm run check:pr -- --base-ref main --head develop --branch develop`. All audit and tooling commits must pass Strict_Mode.
     - _Requirements: 8.6, 11.2, 12.1_
 
 - [ ] 12. Cut the first release
-  - [~] 12.1 Run the release script for 0.1.0
+  - [x] 12.1 Run the release script for 0.1.0
     - On a clean, synced `develop`, run `npm run release -- 0.1.0`.
     - Confirm the empty `release(v0.1.0)` commit, the annotated tag `v0.1.0`, and that `main` equals that commit. `7b0b287` must be an ancestor of `main`.
     - _Requirements: 12.1, 12.2, 1.3_
-  - [~] 12.2 Publish the release
+  - [-] 12.2 Publish the release
     - After owner confirmation, run the printed `git push origin develop`, `git push origin main`, and `git push origin v0.1.0`.
     - Confirm that `origin/main`, `origin/develop`, and the remote tag all point to the release commit.
     - _Requirements: 12.3_
