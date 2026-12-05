@@ -10,6 +10,7 @@
     "test": "vitest run --config tests/vitest.config.mts",
     "test:routes": "vitest run --config tests/vitest.routes.config.mts",
     "typecheck:scripts": "tsc -p scripts/tsconfig.json",
+    "check:pr": "node scripts/git/check-pr.mts",
     "prepare": "husky"
   },
   "dependencies": {
