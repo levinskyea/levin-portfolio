@@ -11,6 +11,9 @@ interface Props {
   params: { slug: string };
 }
 
+// Only slugs from generateStaticParams resolve; anything else (including case variants) is a hard 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -21,6 +24,7 @@ export function generateMetadata({ params }: Props): Metadata {
   return {
     title: `${project.title} — ${project.subtitle}`,
     description: project.description,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       title: `${project.title} | Levin Skye Aligway`,
       description: project.description

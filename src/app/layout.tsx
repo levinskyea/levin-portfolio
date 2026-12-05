@@ -6,9 +6,12 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ScrollProvider } from "@/context/scroll-context";
 
+import { SITE_URL } from "@/lib/site";
+
 const montserrat = Montserrat({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Levin Skye Aligway",
     template: "%s | Levin Skye Aligway",
@@ -50,15 +53,9 @@ export const metadata: Metadata = {
     description:
       "IT Support Engineer, Software Engineer, and Software QA Specialist specializing in SQL, PostgreSQL, Oracle, OpenSearch, Grafana, and automation.",
   },
-  icons: {
-    icon: [
-      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon.png", sizes: "192x192", type: "image/png" },
-      { url: "/favicon.png", sizes: "512x512", type: "image/png" }
-    ],
-    shortcut: "/favicon.png",
-    apple: [{ url: "/favicon.png", sizes: "180x180", type: "image/png" }]
-  },
+  // Home page and every section alias (/skills, /etl-demo, ...) share one canonical URL.
+  // Project pages override this in generateMetadata. Icons come from app/icon.png and app/apple-icon.png.
+  alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };
 

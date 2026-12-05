@@ -36,7 +36,7 @@ export const projects = [
       "PostgreSQL",
       "Oracle SQL",
     ],
-    github: "https://github.com/levinskyea/kngs-salmon",
+    github: "https://github.com/levinskyea/salmon",
   },
   {
     slug: "scallop",
@@ -69,7 +69,7 @@ export const projects = [
       "Bootstrap",
       "Vanilla JavaScript",
     ],
-    github: "https://github.com/levinskyea",
+    github: "https://github.com/levinskyea/scallop",
   },
 ];
 

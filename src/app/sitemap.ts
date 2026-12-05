@@ -1,17 +1,18 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = "https://www.levinskye.com";
-
+// Only canonical URLs: the home page plus one entry per project.
+// Section paths (/skills, /etl-demo, ...) are aliases of the home page and are omitted.
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
   return [
-    { url: BASE_URL, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
-    { url: `${BASE_URL}/projects`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE_URL}/experience`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE_URL}/skills`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE_URL}/dashboard`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/etl-demo`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE_URL}/projects/salmon`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/projects/scallop`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 }
+    { url: SITE_URL, lastModified, changeFrequency: "monthly", priority: 1 },
+    ...projects.map((p) => ({
+      url: `${SITE_URL}/projects/${p.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }
