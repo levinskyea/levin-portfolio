@@ -197,3 +197,14 @@ const res = await fetch("https://formspree.io/f/YOUR_ID", {
 | Theme      | next-themes             |
 | Icons      | lucide-react            |
 | Deployment | Vercel                  |
+
+---
+
+## 🤝 Contributing
+
+Work happens on short-lived branches from `develop` with Conventional Commits and a linear history. Read the contributing guide before opening a pull request, and update the project docs first when a change affects them.
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Requirements](docs/requirements.md)
+- [Design](docs/design.md)
+- [Architecture](docs/architecture.md)

@@ -1,0 +1,555 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create the develop integration branch": [
+      {
+        "executionId": "fde53328-16e1-42fc-9ae5-2b115e00d5e4",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796469650150
+      },
+      {
+        "executionId": "fde53328-16e1-42fc-9ae5-2b115e00d5e4",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796469970915
+      }
+    ],
+    "2.1 Create `fix/portfolio-stability-audit` and commit the audit changes in the planned order": [
+      {
+        "executionId": "fde53328-16e1-42fc-9ae5-2b115e00d5e4",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796469976268
+      },
+      {
+        "executionId": "fde53328-16e1-42fc-9ae5-2b115e00d5e4",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796470168513
+      }
+    ],
+    "2.2 Verify the audit branch tip": [
+      {
+        "executionId": "fde53328-16e1-42fc-9ae5-2b115e00d5e4",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796470172693
+      },
+      {
+        "executionId": "fde53328-16e1-42fc-9ae5-2b115e00d5e4",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796470486133
+      }
+    ],
+    "2.3 Fast-forward develop to the audit branch": [
+      {
+        "executionId": "fde53328-16e1-42fc-9ae5-2b115e00d5e4",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796470490540
+      },
+      {
+        "executionId": "fde53328-16e1-42fc-9ae5-2b115e00d5e4",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796470581337
+      }
+    ],
+    "2.4 Record the open audit items as GitHub issues": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796472821071
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473011478
+      }
+    ],
+    "2. Land the stability-audit work": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473011727
+      }
+    ],
+    "3. Checkpoint: audit work integrated": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473015889
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473032600
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473103132
+      }
+    ],
+    "4.1 Create `chore/git-workflow` and write `docs/requirements.md`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473016078
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473107814
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473242602
+      }
+    ],
+    "4.2 Write `docs/design.md`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473016339
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473247536
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473370273
+      }
+    ],
+    "4.3 Write `docs/architecture.md`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473016540
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473248579
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473370824
+      }
+    ],
+    "4.4 Write `CONTRIBUTING.md`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473016778
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473249533
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473372425
+      }
+    ],
+    "4.5 Add the Kiro steering file and README links": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473016976
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473250394
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473373685
+      }
+    ],
+    "4.6 Commit the documentation": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473017185
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473379543
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473450509
+      }
+    ],
+    "5.1 Set up TypeScript for `scripts/`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473017390
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473455402
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473660853
+      }
+    ],
+    "5.2 Implement `scripts/git/semver.mts`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473017612
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473665567
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473741128
+      }
+    ],
+    "5.4 Implement the branch and tag validators in `scripts/git/rules.mts`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473017817
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473747161
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473874382
+      }
+    ],
+    "5.7 Implement the commit message validator": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473018006
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473878684
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474074537
+      }
+    ],
+    "5.15 Implement `validateHistory` and `formatViolations`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473018199
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474079048
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474187291
+      }
+    ],
+    "6.1 Implement `scripts/git/git.mts`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473018385
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474192789
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474312652
+      }
+    ],
+    "6.2 Implement `scripts/git/commit-msg.mts`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473018575
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474193254
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474313357
+      }
+    ],
+    "6.3 Implement `scripts/git/pre-push.mts`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473018788
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474317728
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474470179
+      }
+    ],
+    "6.4 Install husky and add the hook files": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473018984
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474474512
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474605662
+      }
+    ],
+    "6.7 Commit the hook tooling": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473019169
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474614359
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474711500
+      }
+    ],
+    "7. Checkpoint: hooks working locally": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473019368
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474716753
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474784667
+      }
+    ],
+    "8.1 Implement `scripts/git/check-pr.mts`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473019600
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474789552
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474949254
+      }
+    ],
+    "8.3 Write `.github/workflows/ci.yml` and `.nvmrc`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473019813
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474790357
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474949638
+      }
+    ],
+    "8.5 Commit the CI tooling": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473020032
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474954136
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475035531
+      }
+    ],
+    "9.1 Implement `scripts/git/release-plan.mts`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473020266
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475040596
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475168660
+      }
+    ],
+    "9.4 Implement `scripts/release.mts`": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473020500
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475173588
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475420871
+      }
+    ],
+    "9.7 Commit the release tooling": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473020753
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475425397
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475482980
+      }
+    ],
+    "10. Checkpoint: full verification of the tooling branch": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473021088
+      },
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475491710
+      }
+    ],
+    "11.1 Push the branch and open a PR": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473021364
+      }
+    ],
+    "11.2 Merge and validate the whole new history": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473021637
+      }
+    ],
+    "12.1 Run the release script for 0.1.0": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473021921
+      }
+    ],
+    "12.2 Publish the release": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473022198
+      }
+    ],
+    "4. Write the workflow and project documentation (documentation first)": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796473450723
+      }
+    ],
+    "5. Implement the pure rules engine": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474187489
+      }
+    ],
+    "6. Wire the Git hooks": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796474711695
+      }
+    ],
+    "8. Add the CI workflow": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475035915
+      }
+    ],
+    "9. Add the release script": [
+      {
+        "executionId": "a0128797-3002-4f78-93bd-571e1c58619e",
+        "chatSessionId": "sess_c4d56408-e25b-40d8-a900-6700b1c58332",
+        "timestamp": 1796475483214
+      }
+    ]
+  }
+}
