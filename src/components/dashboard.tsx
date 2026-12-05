@@ -76,10 +76,12 @@ export function Dashboard() {
 
         <FadeIn delay={0.1}>
           <Tabs defaultValue="activity">
-            <TabsList className="mb-6 w-full sm:w-auto">
-              <TabsTrigger value="activity" className="flex-1 sm:flex-none">System Activity</TabsTrigger>
-              <TabsTrigger value="incidents" className="flex-1 sm:flex-none">Incident Counts</TabsTrigger>
-              <TabsTrigger value="table" className="flex-1 sm:flex-none">Incident Log</TabsTrigger>
+            {/* Below sm: equal 3-column grid with wrapping labels so the list never exceeds its container.
+                From sm up: the original single-row inline list. */}
+            <TabsList className="mb-6 grid h-auto w-full grid-cols-3 sm:inline-flex sm:h-10 sm:w-auto">
+              <TabsTrigger value="activity" className="h-full whitespace-normal text-center sm:whitespace-nowrap">System Activity</TabsTrigger>
+              <TabsTrigger value="incidents" className="h-full whitespace-normal text-center sm:whitespace-nowrap">Incident Counts</TabsTrigger>
+              <TabsTrigger value="table" className="h-full whitespace-normal text-center sm:whitespace-nowrap">Incident Log</TabsTrigger>
             </TabsList>
 
             <TabsContent value="activity">
