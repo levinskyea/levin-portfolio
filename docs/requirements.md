@@ -106,7 +106,7 @@ This document states what the portfolio site at `https://www.levinskye.com` must
 
 10.2 Every external link that opens in a new tab includes `rel="noopener noreferrer"`.
 
-10.3 `next` and `eslint-config-next` are pinned exactly to `14.2.35`. The remaining Next 14 advisories, fixed only in 15.5.24 and later, are tracked in a separate GitHub issue for a major upgrade.
+10.3 `next` and `eslint-config-next` are pinned exactly to `15.5.29`, and `react` and `react-dom` to `19.2.9`. `npm audit` reports no critical findings.
 
 10.4 The site collects no data on a server. The contact form hands the message to the visitor's own email app.
 

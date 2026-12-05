@@ -4,17 +4,17 @@ This document covers how the portfolio is structured, built, deployed, and teste
 
 ## System structure
 
-The site is a Next.js App Router application written in TypeScript and styled with Tailwind CSS.
+The site is a Next.js 15 App Router application on React 19, written in TypeScript and styled with Tailwind CSS.
 
-| Path                | Contents                                                                                                                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Path                | Contents                                                                                                                                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/app`           | Routes and route metadata: `layout.tsx` (root layout, site metadata, theme and scroll providers), `page.tsx` (home page), `projects/[slug]/page.tsx`, `not-found.tsx`, `sitemap.ts`, `robots.ts`, app icons, `globals.css` |
-| `src/components`    | Page sections (`hero`, `projects`, `etl-demo`, `dashboard`, `skills`, `experience`, `contact`), layout chrome (`navbar`, `footer`), and helpers (`theme-provider`, `fade-in`, `typewriter`)   |
-| `src/components/ui` | Small shadcn-style primitives built on Radix UI: `badge`, `button`, `card`, `input`, `label`, `skeleton`, `tabs`                                                                                |
-| `src/context`       | `scroll-context.tsx`, which owns the active-section state shared by the navbar and the home page                                                                                               |
-| `src/hooks`         | `use-active-section.ts`, which observes sections and scrolls to them                                                                                                                            |
-| `src/lib`           | Pure data and helpers: `data.ts` (projects and content), `sections.ts` (`SECTIONS` list), `site.ts` (`SITE_URL`), `contact.ts` (`mailto` builder), `utils.ts` (`cn`)                           |
-| `public`            | Files served as-is: `favicon.png` and the resume PDF                                                                                                                                           |
+| `src/components`    | Page sections (`hero`, `projects`, `etl-demo`, `dashboard`, `skills`, `experience`, `contact`), layout chrome (`navbar`, `footer`), and helpers (`theme-provider`, `fade-in`, `typewriter`)                                |
+| `src/components/ui` | Small shadcn-style primitives built on Radix UI: `badge`, `button`, `card`, `input`, `label`, `skeleton`, `tabs`                                                                                                           |
+| `src/context`       | `scroll-context.tsx`, which owns the active-section state shared by the navbar and the home page                                                                                                                           |
+| `src/hooks`         | `use-active-section.ts`, which observes sections and scrolls to them                                                                                                                                                       |
+| `src/lib`           | Pure data and helpers: `data.ts` (projects and content), `sections.ts` (`SECTIONS` list), `site.ts` (`SITE_URL`), `contact.ts` (`mailto` builder), `utils.ts` (`cn`)                                                       |
+| `public`            | Files served as-is: `favicon.png` and the resume PDF                                                                                                                                                                       |
 
 Code in `src` imports through the `@/` alias, which maps to `src/`.
 
@@ -34,11 +34,11 @@ Production hosting is Vercel, which builds the repository and serves it from its
 
 The `Dockerfile` provides a self-hosted alternative on `node:24.22.0-bookworm-slim`:
 
-| Stage     | Purpose                                                                                                                    |
-| --------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `deps`    | `npm ci` from the lockfile, with an npm cache mount                                                                        |
-| `builder` | Copies the source and runs `npm run build`                                                                                 |
-| `test`    | Optional. Runs `npm run lint`, `npm test`, and `npm run test:routes`. Build it with `docker build --target test .`          |
+| Stage     | Purpose                                                                                                                                                           |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `deps`    | `npm ci` from the lockfile, with an npm cache mount                                                                                                               |
+| `builder` | Copies the source and runs `npm run build`                                                                                                                        |
+| `test`    | Optional. Runs `npm run lint`, `npm test`, and `npm run test:routes`. Build it with `docker build --target test .`                                                |
 | `runner`  | Default image. Copies only `public`, `.next/standalone`, and `.next/static`, runs as the unprivileged `node` user, exposes port 3000, and starts `node server.js` |
 
 The runner has a `HEALTHCHECK` that fetches `/robots.txt` every 30 seconds. `compose.yaml` defines one `web` service that builds the image, maps port 3000, and restarts unless stopped (`docker compose up -d --build`).
@@ -52,7 +52,7 @@ All test configuration lives in `tests/`: `vitest.config.mts`, `vitest.routes.co
 | `tests/unit`   | `npm test`            | Unit and fast-check property tests for pure helpers in `src/lib`, run in Node                                                                                                        |
 | `tests/routes` | `npm run test:routes` | HTTP checks of status codes, rewrites, canonical tags, and the sitemap. A global setup starts `next start` on a production build, or uses `ROUTE_BASE_URL` to probe a running server |
 
-Run the route suite on Linux, for example through `docker build --target test .` or CI. On Windows, NTFS resolves prerendered files case-insensitively, so `next start` serves `/projects/Scallop` as the `scallop` page and the case-variant 404 checks fail. Linux matches production hosting.
+Run the route suite on Linux, for example through `docker build --target test .` or CI. On Windows, NTFS resolves prerendered files case-insensitively, so the case-variant checks for `/projects/Scallop` are unreliable. The suite passes on a fresh build, but repeated case-variant requests against the same build can persist a not-found entry for `scallop` in `.next/server/route-cache`. Rebuild before rerunning. Linux matches production hosting.
 
 ## Git workflow tooling
 

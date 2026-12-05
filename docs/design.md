@@ -107,6 +107,6 @@ The guiding rule for every decision below: make the smallest safe change and kee
 
 ### Pinned Next.js and disabled image optimization
 
-- **Decision:** `next` and `eslint-config-next` are pinned to `14.2.35`. `next.config.js` sets `images: { unoptimized: true }` and has no `remotePatterns`.
+- **Decision:** `next` and `eslint-config-next` are pinned to `15.5.29`. Next 15 requires React 19, so `react` and `react-dom` are pinned to `19.2.9` and `next-themes` to `0.4.6`. `next.config.js` sets `images: { unoptimized: true }` and has no `remotePatterns`.
 - **Where:** `package.json`, `next.config.js`.
-- **Why:** `14.2.5` had critical advisories. The site does not use `next/image`, so the Image Optimization API was unused attack surface flagged by `npm audit` on 14.x. With `unoptimized: true`, `/_next/image` returns 404, which `tests/routes/exploration.test.ts` checks. The audit design only called for removing `remotePatterns`. Setting `unoptimized` goes one step further and disables the endpoint entirely.
+- **Why:** `14.2.5` had critical advisories, and `14.2.35` still had critical ones that are fixed only in 15.5.x. `15.5.29` is the first release outside every Next advisory range. The site does not use `next/image`, so the Image Optimization API was unused attack surface flagged by `npm audit`. With `unoptimized: true`, `/_next/image` returns 404, which `tests/routes/exploration.test.ts` checks. The audit design only called for removing `remotePatterns`. Setting `unoptimized` goes one step further and disables the endpoint entirely.

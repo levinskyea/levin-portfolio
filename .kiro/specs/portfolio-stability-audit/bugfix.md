@@ -9,7 +9,7 @@ Decisions recorded with the owner:
 - Keep path-style section URLs (`/projects`, `/skills`, …) and remove the standalone `/etl-demo` page so that `/etl-demo` resolves to the home ETL section.
 - The contact form uses a `mailto:` fallback; no backend or form service.
 - The canonical contact email is `levinskyebenatiro@gmail.com`.
-- Upgrade `next` and `eslint-config-next` to `14.2.35`, pinned.
+- Upgrade `next` and `eslint-config-next` to `15.5.29`, pinned. `14.2.35` still carried critical advisories fixed only in 15.5.x, so the owner approved the major upgrade. Next 15 requires React 19, so `react`/`react-dom` move to `19.2.9` (types `@types/react@19.2.18`, `@types/react-dom@19.2.7`) and `next-themes` to `0.4.6`, all pinned.
 
 ## Bug Analysis
 
@@ -69,7 +69,7 @@ Decisions recorded with the owner:
 
 2.9 WHEN contact details are shown anywhere on the site THEN the system SHALL use `levinskyebenatiro@gmail.com`
 
-2.10 WHEN dependencies are installed THEN the system SHALL use `next@14.2.35` and `eslint-config-next@14.2.35` pinned exactly, with no critical `npm audit` findings, and SHALL not configure Image Optimization `remotePatterns`
+2.10 WHEN dependencies are installed THEN the system SHALL use `next@15.5.29` and `eslint-config-next@15.5.29` with `react@19.2.9` and `react-dom@19.2.9`, all pinned exactly, with no critical `npm audit` findings, and SHALL not configure Image Optimization `remotePatterns`
 
 2.11 WHEN the home page HTML is served THEN the hero `<h1>` SHALL contain the full name "Levin Skye Aligway" as accessible text, while the typewriter animation stays decorative (`aria-hidden`)
 

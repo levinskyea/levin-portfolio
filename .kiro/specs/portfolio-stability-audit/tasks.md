@@ -92,15 +92,17 @@ These tasks fix the 17 defects in `bugfix.md` following the bugfix order: first 
   - Verify the overflow at 320/375px in devtools, then make `TabsList` scroll/wrap within its container without changing the desktop look.
   - _Requirements: 2.13_
 
-- [ ] 11. Upgrade Next.js and remove dead image config
-  - Pin `next` and `eslint-config-next` to `14.2.35` in `package.json` and reinstall.
+- [x] 11. Upgrade Next.js and remove dead image config
+  - Pin `next` and `eslint-config-next` to `15.5.29` in `package.json` (owner decision: 14.2.35 still had critical advisories).
+  - Upgrade to React 19 for Next 15: pin `react`/`react-dom` `19.2.9`, `@types/react` `19.2.18`, `@types/react-dom` `19.2.7`, `next-themes` `0.4.6`; reinstall.
+  - Apply the Next 15 async `params` change in `src/app/projects/[slug]/page.tsx` (page and `generateMetadata`).
   - Remove `images.remotePatterns` from `next.config.js`.
   - Re-run `npm audit` and confirm no critical findings remain.
   - _Requirements: 2.10_
-  - Status: pin and config removal done; `images.unoptimized: true` added so `/_next/image` returns 404. BLOCKED on the audit criterion: `next@14.2.35` still reports critical advisories (Image Optimization RCE, Windows-hosted RCE) whose fixes start at 15.5.24+. Clearing them needs an owner decision on a major upgrade.
+  - Status: done. `next@15.5.29` / `react@19.2.9` installed; `images.unoptimized: true` kept, so `/_next/image` returns 404. `npm audit`: 0 critical, 1 high (PostCSS 8.4.31 bundled inside `next`, used only at build time), and 6 moderate (the ESLint 8 dev toolchain, plus `next` flagged only through that PostCSS). All of these need Next 16 / ESLint 10 to clear. Lint, build, unit (209), and route (29) suites pass on Windows and on Linux (`docker build --target test`).
 
-- [ ] 12. Checkpoint — run full verification and the property test
-  - Status: lint, build, unit (18, incl. 200-run property), and route (29) suites pass (route suite run on Linux, see Notes). Headless-Chrome checks of nav, observers, ARIA, theme, and mailto pass, and layout shows no overflow at all 5 widths. Lighthouse/axe and a manual AT pass are still open.
+- [x] 12. Checkpoint — run full verification and the property test
+  - Status: automated checks pass; manual AT pass still open. On a clean rebuild, lint and build pass, and the unit suite passes 209/209 (18 for this spec, including the 200-run mailto property). The route suite passes 29/29 on Windows and in `docker build --target test` on Linux, which also reran lint and the units. `npm audit`: 0 critical (1 high and 6 moderate remain, as in task 11). Lighthouse 12.8.2 on `/` and `/projects/salmon` (mobile and desktop) scores 100 for accessibility, best practices, and SEO in dark mode, and 100 for accessibility in light mode. axe-core 4.10.3 (WCAG 2.0/2.1/2.2 A/AA plus best practice, after scrolling every fade-in into view) finds 0 violations in dark mode on `/`, `/skills`, `/etl-demo`, and both project pages. Light mode has 1 violation: `color-contrast`, 4.34:1 against the required 4.5:1, from `text-muted-foreground` on `bg-muted` in the inactive dashboard tabs and the ETL stage chips. Those colors are default theme tokens from the initial commit, so this is outside this spec and should be raised as a separate issue. No page-level horizontal overflow at 320/375/768/1024/1440px in either theme. Still manual: screen reader and keyboard testing; full WCAG conformance needs assistive-technology testing and expert review.
   - Run `npm run lint` and `npm run build` (must pass).
   - Run the `buildMailto` round-trip property test with at least 100 generated iterations.
   - Run the unit, exploration (now passing), and preservation suites.
@@ -115,4 +117,4 @@ These tasks fix the 17 defects in `bugfix.md` following the bugfix order: first 
 - The property test in task 12 maps one-to-one to "Property 1: mailto round trip" in the design.
 - Task 10 requires a quick in-browser confirmation (clause 1.13 was flagged as suspected) before the exact Tailwind class is chosen.
 - Accessibility and responsiveness verification is partly manual; automated checks cannot fully certify WCAG conformance.
-- `npm run test:routes` needs a production build and will fail the `/projects/Scallop` and `/projects/scallop` checks on Windows. `next start` resolves prerendered files case-insensitively on NTFS, so `Scallop` serves the scallop page. On the unfixed code, it also overwrote `scallop.html` with the not-found page. Run the route suite on Linux (CI or Docker), which matches production hosting.
+- `npm run test:routes` needs a production build. Its `/projects/Scallop` and `/projects/scallop` results are unreliable on Windows because NTFS resolves prerendered files case-insensitively. On Next 14 the checks failed outright, and the unfixed code overwrote `scallop.html` with the not-found page. On Next 15.5.29 the suite passes on a fresh build, but repeated case-variant requests against the same build can persist a not-found entry for `scallop` in `.next/server/route-cache`, so rebuild before rerunning. Linux (CI or Docker) matches production hosting and is the source of truth.

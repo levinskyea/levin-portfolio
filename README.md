@@ -1,6 +1,6 @@
 # Levin Skye Aligway Portfolio
 
-A modern, production-ready personal portfolio built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn/ui**, **Recharts**, and **Framer Motion**.
+A modern, production-ready personal portfolio built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn/ui**, **Recharts**, and **Framer Motion**.
 
 ## 🖥️ Running Locally
 
@@ -188,7 +188,7 @@ const res = await fetch("https://formspree.io/f/YOUR_ID", {
 
 | Layer      | Tech                    |
 | ---------- | ----------------------- |
-| Framework  | Next.js 14 (App Router) |
+| Framework  | Next.js 15 (App Router) |
 | Language   | TypeScript              |
 | Styling    | Tailwind CSS            |
 | Components | shadcn/ui + Radix UI    |

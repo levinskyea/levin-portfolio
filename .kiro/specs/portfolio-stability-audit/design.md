@@ -65,7 +65,7 @@ The target behavior is defined by clauses 2.1–2.17 in `bugfix.md` and summariz
 - The sitemap lists only the home URL and per-project URLs from data; every page emits a canonical URL and `metadataBase` is set (2.5, 2.6).
 - Unknown slugs, including case variants, return HTTP 404 and the not-found page (2.7).
 - The contact form opens a prefilled `mailto:` to `levinskyebenatiro@gmail.com` and says the mail app was opened; all contact details use that address (2.8, 2.9).
-- `next`/`eslint-config-next` are pinned to `14.2.35` with no critical audit findings and no Image Optimization config (2.10).
+- `next`/`eslint-config-next` are pinned to `15.5.29` and `react`/`react-dom` to `19.2.9`, with no critical audit findings and no Image Optimization config (2.10).
 - The hero `<h1>` exposes the real name while the typewriter stays decorative (2.11); nav exposes `aria-expanded`/`aria-controls`/`aria-current` (2.12); the dashboard tabs do not cause page overflow at ≥320px (2.13).
 - Tagline fixed (2.14), resume href encoded (2.15), icons come only from file conventions with the unused favicon removed (2.16), theme toggle uses `resolvedTheme` (2.17).
 
@@ -141,7 +141,15 @@ Make `TabsList` scroll/wrap within its own container at small widths (e.g. `over
 
 ### Dependencies — `package.json`
 
-Pin `next` and `eslint-config-next` to `14.2.35`; reinstall; re-run `npm audit`, lint, and build (2.10, 3.15).
+Pin `next` and `eslint-config-next` to `15.5.29`, the lowest release outside every Next advisory range (some reach `<=15.5.28`); `14.2.35` still had critical advisories. Next 15 requires React 19, so pin `react`/`react-dom` to `19.2.9`, `@types/react` to `19.2.18`, `@types/react-dom` to `19.2.7`, and `next-themes` to `0.4.6` (0.3.x peers stop at React 18). The other UI deps (Radix, lucide-react, recharts, framer-motion) already allow React 19 and stay as they are. ESLint stays on 8 (`eslint-config-next@15.5.29` peers `^8 || ^9`).
+
+Source changes for Next 15:
+
+- `src/app/projects/[slug]/page.tsx`: `params` is a `Promise`; the page and `generateMetadata` are `async` and `await params`. `dynamicParams = false`, `generateStaticParams`, and the canonical `alternates` are unchanged.
+- `src/components/theme-provider.tsx`: import `ThemeProviderProps` from `next-themes` (the `dist/types` path is gone in 0.4).
+- `tsconfig.json`: `target: "ES2017"`, added by Next 15.
+
+No `cookies()`, `headers()`, or `searchParams` are used. Reinstall; re-run `npm audit`, lint, build, and tests (2.10, 3.15).
 
 ## Testing Strategy
 
