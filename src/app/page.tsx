@@ -7,30 +7,34 @@ import { Dashboard } from "@/components/dashboard";
 import { Skills } from "@/components/skills";
 import { Experience } from "@/components/experience";
 import { Contact } from "@/components/contact";
-import { SECTIONS, type SectionId } from "@/hooks/use-active-section";
+import { isSectionId, useActiveSection } from "@/hooks/use-active-section";
 import { useScrollContext } from "@/context/scroll-context";
 
 export default function Home() {
   const { pendingSection, clearPending } = useScrollContext();
+  const { observeSections, scrollToSection } = useActiveSection();
 
+  // Attach section observers on every home-page mount, including after client navigation.
+  useEffect(() => observeSections(), [observeSections]);
+
+  // Section requested from another page (navbar click on a project/404 page).
+  // Uses the scroll lock so neighbouring sections (e.g. Contact below ETL Demo) can't steal active state.
   useEffect(() => {
     if (!pendingSection) return;
-    const el = document.getElementById(pendingSection);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+    if (document.getElementById(pendingSection)) {
+      scrollToSection(pendingSection, { history: "replace" });
       clearPending();
     }
-  }, [pendingSection, clearPending]);
+  }, [pendingSection, clearPending, scrollToSection]);
 
+  // Direct load of a section alias (/skills, /etl-demo, ...).
   useEffect(() => {
-    const path = window.location.pathname.replace("/", "") as SectionId;
-    if (SECTIONS.includes(path)) {
-      const t = setTimeout(() => {
-        document.getElementById(path)?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+    const path = window.location.pathname.slice(1);
+    if (isSectionId(path)) {
+      const t = setTimeout(() => scrollToSection(path, { history: "replace" }), 100);
       return () => clearTimeout(t);
     }
-  }, []);
+  }, [scrollToSection]);
 
   return (
     <>

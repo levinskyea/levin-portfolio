@@ -4,7 +4,7 @@ import { Moon, Sun, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useActiveSection, type SectionId } from "@/hooks/use-active-section";
+import { isHomePath, useActiveSection, type SectionId } from "@/hooks/use-active-section";
 import { useScrollContext } from "@/context/scroll-context";
 import { cn } from "@/lib/utils";
 
@@ -17,11 +17,14 @@ const NAV_LINKS: { id: SectionId; label: string }[] = [
   { id: "contact", label: "Contact" },
 ];
 
+const MOBILE_MENU_ID = "mobile-menu";
+
 export function Navbar() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Active item is scroll-observer driven only, so server and client markup match.
   const { activeSection, scrollToSection, scrollToTop } = useActiveSection();
   const { requestScroll } = useScrollContext();
   const pathname = usePathname();
@@ -34,15 +37,10 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const activeSectionId: SectionId | null =
-    pathname === "/"
-      ? activeSection
-      : (pathname.replace("/", "") as SectionId) || null;
-
   function handleNavClick(id: SectionId, closeMenu?: () => void) {
     closeMenu?.();
     setMenuOpen(false);
-    if (pathname === "/") {
+    if (isHomePath(pathname)) {
       scrollToSection(id);
     } else {
       requestScroll(id);
@@ -52,7 +50,7 @@ export function Navbar() {
 
   function handleLogoClick() {
     setMenuOpen(false);
-    if (pathname === "/") {
+    if (isHomePath(pathname)) {
       scrollToTop();
     } else {
       router.push("/");
@@ -60,8 +58,10 @@ export function Navbar() {
   }
 
   function isActive(id: SectionId) {
-    return activeSectionId === id;
+    return activeSection === id;
   }
+
+  const isDark = resolvedTheme === "dark";
 
   return (
     <header
@@ -86,6 +86,7 @@ export function Navbar() {
             <li key={l.id}>
               <button
                 onClick={() => handleNavClick(l.id)}
+                aria-current={isActive(l.id) ? "location" : undefined}
                 className={cn(
                   "text-sm transition-colors hover:text-foreground",
                   isActive(l.id)
@@ -104,10 +105,10 @@ export function Navbar() {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={() => setTheme(isDark ? "light" : "dark")}
               aria-label="Toggle theme"
             >
-              {theme === "dark" ? (
+              {isDark ? (
                 <Sun className="h-4 w-4" />
               ) : (
                 <Moon className="h-4 w-4" />
@@ -120,6 +121,8 @@ export function Navbar() {
             className="md:hidden"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls={MOBILE_MENU_ID}
           >
             {menuOpen ? (
               <X className="h-4 w-4" />
@@ -130,28 +133,31 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="border-t border-border/60 bg-background/95 px-6 pb-6 md:hidden">
-          <ul className="flex flex-col gap-4 pt-4">
-            {NAV_LINKS.map((l) => (
-              <li key={l.id}>
-                <button
-                  onClick={() => handleNavClick(l.id, () => setMenuOpen(false))}
-                  className={cn(
-                    "w-full text-left text-sm transition-colors hover:text-foreground",
-                    isActive(l.id)
-                      ? "font-bold text-foreground"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  {l.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {/* Mobile menu: always in the DOM so aria-controls resolves; `hidden` when closed. */}
+      <div
+        id={MOBILE_MENU_ID}
+        hidden={!menuOpen}
+        className="border-t border-border/60 bg-background/95 px-6 pb-6 md:hidden"
+      >
+        <ul className="flex flex-col gap-4 pt-4">
+          {NAV_LINKS.map((l) => (
+            <li key={l.id}>
+              <button
+                onClick={() => handleNavClick(l.id, () => setMenuOpen(false))}
+                aria-current={isActive(l.id) ? "location" : undefined}
+                className={cn(
+                  "w-full text-left text-sm transition-colors hover:text-foreground",
+                  isActive(l.id)
+                    ? "font-bold text-foreground"
+                    : "text-muted-foreground",
+                )}
+              >
+                {l.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </header>
   );
 }
