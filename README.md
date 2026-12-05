@@ -62,6 +62,28 @@ Check for any TypeScript or lint errors before deploying:
 npm run lint
 ```
 
+### 7. (Optional) Run with Docker
+
+The `Dockerfile` builds a small production image from Next.js standalone output. The image runs as a non-root user and has a health check.
+
+```bash
+docker compose up -d --build   # container "levin-portfolio" on http://localhost:3000
+docker compose down            # stop and remove it
+```
+
+Without Compose:
+
+```bash
+docker build -t levin-portfolio .
+docker run -d --name levin-portfolio -p 3000:3000 levin-portfolio
+```
+
+Run lint, unit tests, and the HTTP route checks on Linux (no image is kept):
+
+```bash
+docker build --target test .
+```
+
 ---
 
 ## 📁 Project Structure
@@ -115,6 +137,7 @@ src/
 That's it. Vercel handles builds, preview deployments, and CDN automatically.
 
 ### Custom Domain
+
 In Vercel project settings → **Domains** → add your domain.
 
 Update `BASE_URL` in `src/app/sitemap.ts` and `src/app/robots.ts` to match.
@@ -123,17 +146,18 @@ Update `BASE_URL` in `src/app/sitemap.ts` and `src/app/robots.ts` to match.
 
 ## 🎨 Customisation
 
-| What | Where |
-|------|-------|
-| Your info (name, bio, links) | `src/components/hero.tsx` |
-| Projects data | `src/lib/data.ts` |
-| Experience entries | `src/components/experience.tsx` |
-| Skills list | `src/components/skills.tsx` |
-| Contact email | `src/components/contact.tsx` |
-| SEO metadata | `src/app/layout.tsx` |
-| Colour theme | `src/app/globals.css` (CSS variables) |
+| What                         | Where                                 |
+| ---------------------------- | ------------------------------------- |
+| Your info (name, bio, links) | `src/components/hero.tsx`             |
+| Projects data                | `src/lib/data.ts`                     |
+| Experience entries           | `src/components/experience.tsx`       |
+| Skills list                  | `src/components/skills.tsx`           |
+| Contact email                | `src/components/contact.tsx`          |
+| SEO metadata                 | `src/app/layout.tsx`                  |
+| Colour theme                 | `src/app/globals.css` (CSS variables) |
 
 ### Connect Contact Form
+
 Replace the `handleSubmit` stub in `src/components/contact.tsx` with a real service:
 
 ```ts
@@ -141,7 +165,7 @@ Replace the `handleSubmit` stub in `src/components/contact.tsx` with a real serv
 const res = await fetch("https://formspree.io/f/YOUR_ID", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ name, email, message })
+  body: JSON.stringify({ name, email, message }),
 });
 ```
 
@@ -162,14 +186,14 @@ const res = await fetch("https://formspree.io/f/YOUR_ID", {
 
 ## 🛠 Tech Stack
 
-| Layer | Tech |
-|-------|------|
-| Framework | Next.js 14 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS |
-| Components | shadcn/ui + Radix UI |
-| Charts | Recharts |
-| Animations | Framer Motion |
-| Theme | next-themes |
-| Icons | lucide-react |
-| Deployment | Vercel |
+| Layer      | Tech                    |
+| ---------- | ----------------------- |
+| Framework  | Next.js 14 (App Router) |
+| Language   | TypeScript              |
+| Styling    | Tailwind CSS            |
+| Components | shadcn/ui + Radix UI    |
+| Charts     | Recharts                |
+| Animations | Framer Motion           |
+| Theme      | next-themes             |
+| Icons      | lucide-react            |
+| Deployment | Vercel                  |

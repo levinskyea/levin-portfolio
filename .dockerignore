@@ -1,0 +1,25 @@
+# Rebuilt inside the image
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+
+# Not needed for the build
+.git
+.gitignore
+.kiro
+.vercel
+Dockerfile
+.dockerignore
+README.md
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+
+# Never send secrets to the build context
+.env
+.env*
+*.pem

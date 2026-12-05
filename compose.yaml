@@ -1,0 +1,9 @@
+# Run with: docker compose up -d --build
+services:
+  web:
+    build: .
+    image: levin-portfolio
+    container_name: levin-portfolio
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
