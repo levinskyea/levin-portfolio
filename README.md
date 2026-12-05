@@ -177,7 +177,7 @@ const res = await fetch("https://formspree.io/f/YOUR_ID", {
 - ✅ Framer Motion scroll animations (fade-in + slide-up)
 - ✅ Recharts dashboard (line chart, bar chart, data table)
 - ✅ Skeleton loaders
-- ✅ Dynamic project pages (`/projects/salmon`, `/projects/scallop`)
+- ✅ Dynamic project pages (`/projects/salmon`, `/projects/scallop`, `/projects/scriptvault`)
 - ✅ Interactive ETL pipeline demo (`/etl-demo`)
 - ✅ Full SEO (metadata, Open Graph, Twitter cards, sitemap, robots.txt)
 - ✅ Fully responsive

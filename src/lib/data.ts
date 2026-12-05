@@ -71,6 +71,48 @@ export const projects = [
     ],
     github: "https://github.com/levinskyea/scallop",
   },
+  {
+    slug: "scriptvault",
+    title: "ScriptVault",
+    subtitle: "Centralized Repository for Approved PostgreSQL Scripts",
+    description:
+      "Web application for storing, versioning, and maintaining approved PostgreSQL scripts used for data maintenance, reporting, and incident investigation, with role-based access and full audit logging.",
+    longDescription:
+      "ScriptVault is a centralized web application for storing and maintaining approved PostgreSQL scripts used for data maintenance, report generation, incident investigation, and monitoring. Every edit creates a new version with a required change reason and a side-by-side diff viewer, while role-based access (Guest, Viewer, Editor, Administrator) and field-level audit logging keep changes accountable. Scripts are browsed with SQL syntax highlighting and copied in one click into external tools such as DBeaver, pgAdmin, or DataGrip. By design, the application is storage-only and has no database execution capability.",
+    problem:
+      "Approved PostgreSQL scripts were scattered across personal files, shared folders, chats, and emails, leading to outdated queries, inconsistent usage, and knowledge silos.",
+    solution:
+      "Built a single source of truth for approved scripts with version history, required change reasons, searchable metadata, role-based access, guest read-only browsing, and audit logging, without any ability to execute scripts against a database.",
+    dataFlow: [
+      "Editor → Creates or edits a script with a change reason",
+      "Flask API → Validates request & enforces role permissions",
+      "Service layer → Saves script and creates a new version",
+      "Audit service → Records field-level changes",
+      "Viewer → Searches, filters, and copies SQL into external tools",
+    ],
+    tools: [
+      "React",
+      "Vite",
+      "TailwindCSS",
+      "shadcn/ui",
+      "Monaco Editor",
+      "Axios",
+      "React Router",
+      "Python",
+      "Flask",
+      "SQLAlchemy",
+      "Flask-Migrate",
+      "Flask-JWT-Extended",
+      "JWT",
+      "bcrypt",
+      "PostgreSQL",
+      "SQLite",
+      "Docker",
+      "Git",
+      "GitHub",
+    ],
+    github: "https://github.com/levinskyea/scriptvault",
+  },
 ];
 
 export type Project = (typeof projects)[0];
