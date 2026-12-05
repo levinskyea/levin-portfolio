@@ -15,7 +15,15 @@
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
+*.log
+
+# editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 
 # debug
 npm-debug.log*
