@@ -11,6 +11,7 @@
     "test:routes": "vitest run --config tests/vitest.routes.config.mts",
     "typecheck:scripts": "tsc -p scripts/tsconfig.json",
     "check:pr": "node scripts/git/check-pr.mts",
+    "release": "node scripts/release.mts",
     "prepare": "husky"
   },
   "dependencies": {
