@@ -201,8 +201,10 @@ describe("version setters", () => {
       readFileSync(resolve(root, name), "utf8").replace(/\r\n/g, "\n");
     const pkg = read("package.json");
     const lock = read("package-lock.json");
-    expect(JSON.parse(pkg).version).toBe("0.1.0");
-    expect(setPackageVersion(pkg, "0.1.0")).toBe(pkg);
-    expect(setLockVersion(lock, "0.1.0")).toBe(lock);
+    // Use the current version so the test survives every release bump.
+    const version: string = JSON.parse(pkg).version;
+    expect(JSON.parse(lock).version).toBe(version);
+    expect(setPackageVersion(pkg, version)).toBe(pkg);
+    expect(setLockVersion(lock, version)).toBe(lock);
   });
 });
