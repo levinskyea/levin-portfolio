@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail } from "lucide-react";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 function YoutubeIcon() {
   return (
@@ -15,7 +16,7 @@ export function Footer() {
         <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
           <div className="flex items-center gap-5">
             <a
-              href="mailto:levinskyebenatiro@gmail.com"
+              href={`mailto:${CONTACT_EMAIL}`}
               aria-label="Email"
               className="text-muted-foreground transition-colors hover:text-foreground"
             >

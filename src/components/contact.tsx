@@ -6,6 +6,7 @@ import { Label, Textarea } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { FadeIn } from "@/components/fade-in";
 import { Send, Mail, Github, Linkedin } from "lucide-react";
+import { CONTACT_EMAIL, buildMailto } from "@/lib/contact";
 
 function YoutubeIcon() {
   return (
@@ -18,9 +19,16 @@ function YoutubeIcon() {
 export function Contact() {
   const [sent, setSent] = useState(false);
 
+  // Native required/type="email" validation runs before this fires.
+  // No backend: hand the message off to the visitor's email app.
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // In production, connect to a form service (Formspree, Resend, etc.)
+    const data = new FormData(e.currentTarget);
+    window.location.href = buildMailto(
+      String(data.get("name") ?? ""),
+      String(data.get("email") ?? ""),
+      String(data.get("message") ?? ""),
+    );
     setSent(true);
   }
 
@@ -38,11 +46,22 @@ export function Contact() {
           <Card>
             <CardContent className="pt-6">
               {sent ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="mb-4 text-4xl">✅</div>
-                  <h3 className="mb-2 text-lg font-semibold">Message sent!</h3>
+                <div
+                  role="status"
+                  className="flex flex-col items-center justify-center py-12 text-center"
+                >
+                  <div className="mb-4 text-4xl" aria-hidden="true">✉️</div>
+                  <h3 className="mb-2 text-lg font-semibold">Your email app should now be open</h3>
                   <p className="text-sm text-muted-foreground">
-                    Thanks for reaching out. I&apos;ll get back to you soon.
+                    Your message is drafted and ready to send from your email app.
+                    If nothing opened, email me directly at{" "}
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="font-medium text-foreground underline underline-offset-4"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                    .
                   </p>
                 </div>
               ) : (
@@ -80,11 +99,11 @@ export function Contact() {
             <h3 className="mb-4 text-lg font-semibold">Connect with me</h3>
             <div className="space-y-3">
               <a
-                href="mailto:helloskye@gmail.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 <Mail className="h-4 w-4 text-primary" />
-                helloskye@gmail.com
+                {CONTACT_EMAIL}
               </a>
               <a
                 href="https://github.com/levinskyea"
